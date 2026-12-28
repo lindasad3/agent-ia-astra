@@ -65,6 +65,9 @@ edges are **assumed**. Lost means the account is closed or the risk controller h
 | 40% | $60 | 46% | 54% | 34 |
 | 50% | $25 | 99.9% | 0.1% | 39 |
 
+The account is an Instant **Standard** (confirmed after this table was made). Its odds are close:
+6% at best without an edge, and 94% in about 109 trading days at a 40% win rate with $25 risk.
+
 The edge decides the outcome. Without one, no choice of risk gets past 8%. With even a modest one,
 about $25 a trade would beat both the cautious section 7 limits and aggressive sizing.
 

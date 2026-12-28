@@ -2,10 +2,9 @@
 # Lines marked ASSUMED are not confirmed by the account owner yet.
 
 [account]
-program            = "instant_pro"  # ASSUMED: instant_standard | instant_pro | instant_plus.
-                                    # Pro has the tightest limits, so it is the safe default.
+program            = "instant_standard"  # confirmed by the account owner, 2026-12-28
 initial_balance    = 25000.0
-balance            = 24650.0        # ASSUMED: Pro, never above its starting balance
+balance            = 24150.0        # ASSUMED: $400 left and never above $25,000
 remaining_drawdown = 400.0
 
 [limits]                          # section 7 of the design

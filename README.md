@@ -3,9 +3,10 @@
 Research and risk foundation for an autonomous trading agent on a $25,000 prop-firm account
 with $400 of drawdown left.
 
-**Status: two rounds of the evidence gate failed.** No tested strategy has a proven advantage
-after costs, so there is deliberately no live execution code yet. See [round 1](research/REPORT.md)
-and [round 2, with the Instant account rules](research/ROUND2.md).
+**Status: three rounds of the evidence gate failed.** No tested strategy has a proven advantage
+after costs, so there is deliberately no live execution code yet. See [round 1](research/REPORT.md),
+[round 2, with the Instant account rules](research/ROUND2.md) and
+[round 3, daily trend following](research/ROUND3.md).
 
 | Part | What it does |
 |---|---|
@@ -17,6 +18,7 @@ and [round 2, with the Instant account rules](research/ROUND2.md).
 | `apex/engine.py` | Pessimistic trade simulator with six exit policies |
 | `apex/montecarlo.py` | Plays a given edge through the risk kernel |
 | `research/study.py` | Round 1; writes `research/results.json` |
+| `apex/daily.py`, `research/round3.py` | Round 3: daily bars for 36 markets and trend rules |
 | `research/round2.py` | Round 2 on older, unseen prices, and the payout odds |
 
 ## Run it
