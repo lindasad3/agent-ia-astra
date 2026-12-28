@@ -2,12 +2,11 @@
 # Lines marked ASSUMED are not confirmed by the account owner yet.
 
 [account]
+program            = "instant_pro"  # ASSUMED: instant_standard | instant_pro | instant_plus.
+                                    # Pro has the tightest limits, so it is the safe default.
 initial_balance    = 25000.0
-balance            = 24650.0      # ASSUMED: only "remaining drawdown = 400" is known
+balance            = 24650.0        # ASSUMED: Pro, never above its starting balance
 remaining_drawdown = 400.0
-drawdown_type      = "trailing"   # ASSUMED worst case. static | trailing | trailing_lock
-overall_buffer     = 750.0        # ASSUMED: full overall drawdown of the program, in dollars
-daily_loss_limit   = 750.0        # ASSUMED: firm's own daily limit; the internal one is far tighter
 
 [limits]                          # section 7 of the design
 lockdown_remaining    = 250.0     # at or below this: no new trades
@@ -17,3 +16,5 @@ max_open_risk         = 25.0
 max_consecutive_losses = 2        # then no new entries until the next trading day
 # [remaining drawdown strictly above, max planned risk per trade]; first match wins
 tiers = [[400.0, 20.0], [350.0, 15.0], [300.0, 10.0], [250.0, 5.0]]
+# A day at 0.5% ($125) counts towards a payout; going further only hurts the 15% rule.
+stop_after_day_profit = 125.0

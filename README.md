@@ -3,18 +3,21 @@
 Research and risk foundation for an autonomous trading agent on a $25,000 prop-firm account
 with $400 of drawdown left.
 
-**Status: round 1 of the evidence gate failed.** No tested strategy has a proven advantage after
-costs, so there is deliberately no live execution code yet. See [the report](research/REPORT.md).
+**Status: two rounds of the evidence gate failed.** No tested strategy has a proven advantage
+after costs, so there is deliberately no live execution code yet. See [round 1](research/REPORT.md)
+and [round 2, with the Instant account rules](research/ROUND2.md).
 
 | Part | What it does |
 |---|---|
 | `apex/risk.py` | Risk kernel. The only code that decides a position size; no strategy or model can override it |
+| `apex/firm.py` | The firm's Instant account rules: payout eligibility, holding time, rollover |
 | `config/account.toml` | Account state and limits. **Lines marked ASSUMED need your real values** |
 | `apex/data.py` | Downloads ticks and builds one-minute bars with separate bid and ask |
 | `apex/strategies.py` | The five hypotheses, as plain rules |
 | `apex/engine.py` | Pessimistic trade simulator with six exit policies |
 | `apex/montecarlo.py` | Plays a given edge through the risk kernel |
-| `research/study.py` | Runs the whole gate and writes `research/results.json` |
+| `research/study.py` | Round 1; writes `research/results.json` |
+| `research/round2.py` | Round 2 on older, unseen prices, and the payout odds |
 
 ## Run it
 

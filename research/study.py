@@ -11,6 +11,7 @@ Design period 2020-01..2023-12; test period 2024-01 onwards. Writes results.json
 """
 from __future__ import annotations
 
+import dataclasses
 import itertools
 import json
 import sys
@@ -25,15 +26,17 @@ sys.path.insert(0, str(ROOT))
 from apex import data, montecarlo as mc, strategies as sg          # noqa: E402
 from apex.backtest import BASE, STRESSED, Market                   # noqa: E402
 from apex.engine import POLICIES                                   # noqa: E402
+from apex.risk import load_kernel                              # noqa: E402
 from apex.stats import benjamini_hochberg, paired, summary         # noqa: E402
 
+START = "2020-01"
 SPLIT = pd.Timestamp("2024-01-01", tz="UTC")
 TARGETS = (1.0, 2.0, 3.0)
 OUT = Path(__file__).resolve().parent / "results.json"
 
 
 def prepare(symbol):
-    m1 = data.load(symbol)
+    m1 = data.load(symbol, START)
     mkt = Market(symbol, m1)
     sig = {}
     for tf in sg.MAX_HOLD:
@@ -132,11 +135,18 @@ def one_symbol(symbol):
     return info, rules(mkt, sig), policies(mkt, sig), learned(mkt, sig)
 
 
+def section7_kernel():
+    """The design's own limits, without the payout-driven daily profit stop added later."""
+    k = load_kernel()
+    k.limits = dataclasses.replace(k.limits, stop_after_day_profit=float("inf"))
+    return k
+
+
 def hypothetical(case):
     """2:1 payoff, four trades a day, one loss in a hundred gapping to -3R."""
     win, days = case
     return {"win": win, "edge_r": 3 * win - 1, "days": days,
-            **mc.distribution(mc.coin(win, gap_prob=0.01), days)}
+            **mc.distribution(mc.coin(win, gap_prob=0.01), days, kernel=section7_kernel())}
 
 
 def account(best_trades):
@@ -145,7 +155,7 @@ def account(best_trades):
         out = {"hypothetical": list(ex.map(hypothetical, cases))}
     by_day = [g.r.to_numpy() for _, g in best_trades.groupby("day")]
     draw = lambda rng: by_day[rng.integers(len(by_day))]           # noqa: E731
-    out["best_rule"] = {d: mc.distribution(draw, d) for d in (3, 20)}
+    out["best_rule"] = {d: mc.distribution(draw, d, kernel=section7_kernel()) for d in (3, 20)}
     return out
 
 
@@ -172,7 +182,7 @@ def main():
 
     # The one variant an honest researcher would have picked on the design period.
     pick = max(grid, key=lambda r: np.nan_to_num(r["design"]["t"], nan=-99))
-    m1 = data.load(pick["symbol"])
+    m1 = data.load(pick["symbol"], START)
     b = sg.indicators(sg.resample(m1, pick["tf"]), pick["tf"])
     t = Market(pick["symbol"], m1).run(sg.signals(b, m1, pick["strategy"]), pick["target"],
                                        sg.MAX_HOLD[pick["tf"]], bar=pick["tf"], costs=BASE)

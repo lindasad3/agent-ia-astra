@@ -39,7 +39,8 @@ The best variant of the design period (USDJPY H1 volatility expansion, 3 R targe
 
 The only variant positive in both periods and under stress is the USDJPY H1 session breakout
 with a 3 R target: +0.07 R, but with a t-statistic of 0.8 over 327 trades. One survivor out of
-180 is what luck produces. It is a candidate for more data, not for money.
+180 is what luck produces. It is a candidate for more data, not for money. (It then failed: see
+[round 2](ROUND2.md).)
 
 ## 2. Why the 2-30 minute horizon is the hardest place to look
 

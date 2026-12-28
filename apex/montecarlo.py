@@ -29,9 +29,9 @@ def play(kernel: RiskKernel, days: list[np.ndarray], proposal: Proposal = TYPICA
 
 
 def distribution(draw_day: Callable[[np.random.Generator], np.ndarray], n_days: int,
-                 sims: int = 4000, seed: int = 0) -> dict:
+                 sims: int = 4000, seed: int = 0, kernel: RiskKernel | None = None) -> dict:
     rng = np.random.default_rng(seed)
-    base = load_kernel()
+    base = kernel or load_kernel()
     total, worst_left = np.zeros(sims), np.zeros(sims)
     each = np.zeros(sims, bool)
     for s in range(sims):

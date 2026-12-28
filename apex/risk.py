@@ -11,6 +11,8 @@ from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .firm import PROGRAMS
+
 
 @dataclass(frozen=True)
 class Instrument:
@@ -54,6 +56,7 @@ class Limits:
     max_open_risk: float
     max_consecutive_losses: int
     tiers: tuple[tuple[float, float], ...]
+    stop_after_day_profit: float = math.inf
 
     def __post_init__(self) -> None:
         floors = [t[0] for t in self.tiers]
@@ -140,6 +143,7 @@ class RiskKernel:
         self.consecutive_losses = 0
         self.halted: str | None = None             # infrastructure halt; cleared by a human
         self._day_start = account.balance
+        self._day_balance = account.balance
         self._day_starts: deque[float] = deque([account.balance], maxlen=3)
 
     # --- clock ---------------------------------------------------------------
@@ -148,6 +152,7 @@ class RiskKernel:
         a = self.account
         a.day_reference = max(a.balance, a.equity)
         self._day_start = max(a.balance, a.equity)
+        self._day_balance = a.balance
         self._day_starts.append(self._day_start)
         self.consecutive_losses = 0
 
@@ -169,6 +174,8 @@ class RiskKernel:
             return 0.0, "lockdown"
         if self.consecutive_losses >= lim.max_consecutive_losses:
             return 0.0, "consecutive losses: waiting for next day"
+        if a.balance - self._day_balance >= lim.stop_after_day_profit:
+            return 0.0, "daily profit reached"
         worst = min(a.balance, a.equity)
         used = sum(self.open_risk.values())
         # If every open stop is hit, all of these must still hold.
@@ -230,9 +237,12 @@ class RiskKernel:
 def load_kernel(path: str | Path = "config/account.toml") -> RiskKernel:
     cfg = tomllib.loads(Path(path).read_text())
     a, lim = cfg["account"], cfg["limits"]
+    program = PROGRAMS[a["program"]]
+    initial = a["initial_balance"]
     account = Account(
-        initial_balance=a["initial_balance"], balance=a["balance"],
-        floor=a["balance"] - a["remaining_drawdown"], drawdown_type=a["drawdown_type"],
-        overall_buffer=a["overall_buffer"], daily_loss_limit=a["daily_loss_limit"])
+        initial_balance=initial, balance=a["balance"],
+        floor=a["balance"] - a["remaining_drawdown"], drawdown_type=program.drawdown_type,
+        overall_buffer=program.overall_pct * initial,
+        daily_loss_limit=program.daily_pct * initial)
     limits = Limits(**{**lim, "tiers": tuple(tuple(t) for t in lim["tiers"])})
     return RiskKernel(account, limits)
