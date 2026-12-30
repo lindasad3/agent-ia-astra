@@ -3,10 +3,11 @@
 Research and risk foundation for an autonomous trading agent on a $25,000 prop-firm account
 with $400 of drawdown left.
 
-**Status: three rounds of the evidence gate failed.** No tested strategy has a proven advantage
+**Status: four rounds of the evidence gate failed.** No tested strategy has a proven advantage
 after costs, so there is deliberately no code that opens trades. See [round 1](research/REPORT.md),
-[round 2, with the Instant account rules](research/ROUND2.md) and
-[round 3, daily trend following](research/ROUND3.md).
+[round 2, with the Instant account rules](research/ROUND2.md),
+[round 3, daily trend following](research/ROUND3.md) and
+[round 4, a fund-style portfolio](research/ROUND4.md).
 
 **[Risk guard for MT5](mt5/README.md)**: watches the trades you place yourself, keeps them inside
 the limits and reports to Telegram. Tested here against a simulated broker only; it still has to be
@@ -23,6 +24,7 @@ compiled in MetaEditor and tried on a demo account.
 | `apex/montecarlo.py` | Plays a given edge through the risk kernel |
 | `research/study.py` | Round 1; writes `research/results.json` |
 | `apex/daily.py`, `research/round3.py` | Round 3: daily bars for 36 markets and trend rules |
+| `apex/portfolio.py`, `research/round4.py` | Round 4: 20 signals on 36 markets, combined like a fund |
 | `research/round2.py` | Round 2 on older, unseen prices, and the payout odds |
 | `mt5/RiskGuard/` | The risk guard and its Telegram bridge, for MT5 |
 | `tests/mt5/` | A simulated MT5 terminal that runs the real guard code in the tests |

@@ -61,11 +61,25 @@ def build(market: str) -> str:
     return f"{market} {len(d)} days {d.index[0].date()} to {d.index[-1].date()}"
 
 
+# The DAX file holds the Euro Stoxx 50 between these dates, at about a quarter of the price.
+SEAMS = {"grxeur": ("2020-06-15", "2023-12-04")}
+
+
+def join_seams(d: pd.DataFrame, seams: tuple[str, ...]) -> pd.DataFrame:
+    """Scale everything before a seam so that prices join up there. Percentage moves are kept."""
+    d = d.copy()
+    for day in seams:
+        i = d.index.get_loc(pd.Timestamp(day))
+        d.loc[: d.index[i - 1], ["o", "h", "l", "c"]] *= d.o.iloc[i] / d.c.iloc[i - 1]
+    return d
+
+
 def load(market: str) -> pd.DataFrame:
     """From 2008: earlier files contain absurd prices (EURUSD in 2001, GBPCHF in 2007...).
     AUDCAD also has a hole and a false jump in June 2008."""
     d = pd.read_parquet(Path(DATA_DIR) / "daily" / f"{market}.parquet")
-    return d[d.index >= ("2008-07-01" if market == "audcad" else "2008-01-01")]
+    d = d[d.index >= ("2008-07-01" if market == "audcad" else "2008-01-01")]
+    return join_seams(d, SEAMS.get(market, ()))
 
 
 def wanted_position(d: pd.DataFrame, rule: str) -> tuple[np.ndarray, np.ndarray]:

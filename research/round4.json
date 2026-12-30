@@ -1,0 +1,1349 @@
+{
+ "markets": 36,
+ "until": "2025-03-21",
+ "portfolios": {
+  "combined": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.13350503461739133,
+    "t": -0.5213538266761937,
+    "worst_fall_in_years_of_vol": 4.743746840597906
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": 0.19107086742938229,
+    "t": 0.7461555902077682,
+    "worst_fall_in_years_of_vol": 2.4361006705852035
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.4571150159335519,
+    "t": -1.7850912025235446,
+    "worst_fall_in_years_of_vol": 8.189063609734614
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.6207597224665298,
+    "t": -2.4241442106050597,
+    "worst_fall_in_years_of_vol": 10.718042119270415
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.04826283738315588,
+    "t": -0.12383282289359679,
+    "worst_fall_in_years_of_vol": 3.094921682509389
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.19714159975015894,
+    "t": -0.5803691552662404,
+    "worst_fall_in_years_of_vol": 3.502671528768333
+   }
+  },
+  "combined_since_2013": {
+   "net": {
+    "months": 147,
+    "sharpe": -0.09499322638132479,
+    "t": -0.33247629233463677,
+    "worst_fall_in_years_of_vol": 3.753464596065726
+   },
+   "before_costs": {
+    "months": 147,
+    "sharpe": 0.24732139399313247,
+    "t": 0.8656248789759636,
+    "worst_fall_in_years_of_vol": 2.502262386921325
+   },
+   "double_costs": {
+    "months": 147,
+    "sharpe": -0.43579248358718214,
+    "t": -1.5252736925551376,
+    "worst_fall_in_years_of_vol": 6.421754314962179
+   },
+   "with_financing": {
+    "months": 147,
+    "sharpe": -0.5956886045423829,
+    "t": -2.0849101158983405,
+    "worst_fall_in_years_of_vol": 8.377419609606376
+   },
+   "first_half": {
+    "months": 43,
+    "sharpe": 0.15843985125633495,
+    "t": 0.2999217978689848,
+    "worst_fall_in_years_of_vol": 2.146686573766842
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.19714159975015894,
+    "t": -0.5803691552662404,
+    "worst_fall_in_years_of_vol": 3.502671528768333
+   }
+  },
+  "ridge": {
+   "net": {
+    "months": 147,
+    "sharpe": 0.0931579857096857,
+    "t": 0.32605294998389994,
+    "worst_fall_in_years_of_vol": 2.5976672168011894
+   },
+   "before_costs": {
+    "months": 147,
+    "sharpe": 0.3456214244852955,
+    "t": 1.2096749856985343,
+    "worst_fall_in_years_of_vol": 2.347957632901091
+   },
+   "double_costs": {
+    "months": 147,
+    "sharpe": -0.160160735089152,
+    "t": -0.5605625728120319,
+    "worst_fall_in_years_of_vol": 4.0383617176929825
+   },
+   "with_financing": {
+    "months": 147,
+    "sharpe": -0.5216744709601437,
+    "t": -1.825860648360503,
+    "worst_fall_in_years_of_vol": 7.198316718431597
+   },
+   "first_half": {
+    "months": 43,
+    "sharpe": -0.37603898524804974,
+    "t": -0.7118303105571385,
+    "worst_fall_in_years_of_vol": 2.440284010576345
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": 0.282668355061211,
+    "t": 0.8321531054596228,
+    "worst_fall_in_years_of_vol": 2.6692809022199917
+   }
+  },
+  "boosting": {
+   "net": {
+    "months": 147,
+    "sharpe": -0.38966118542684763,
+    "t": -1.3638141489939666,
+    "worst_fall_in_years_of_vol": 6.254290609061895
+   },
+   "before_costs": {
+    "months": 147,
+    "sharpe": 0.0005631882107292308,
+    "t": 0.0019711587375523076,
+    "worst_fall_in_years_of_vol": 3.3896832525544602
+   },
+   "double_costs": {
+    "months": 147,
+    "sharpe": -0.7801670016363147,
+    "t": -2.7305845057271014,
+    "worst_fall_in_years_of_vol": 9.969888228786708
+   },
+   "with_financing": {
+    "months": 147,
+    "sharpe": -1.106971890655524,
+    "t": -3.874401617294334,
+    "worst_fall_in_years_of_vol": 13.232123907738321
+   },
+   "first_half": {
+    "months": 43,
+    "sharpe": -0.8134237162459002,
+    "t": -1.5397862436202387,
+    "worst_fall_in_years_of_vol": 3.00829193121919
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.24088635861894273,
+    "t": -0.7091502384276647,
+    "worst_fall_in_years_of_vol": 4.9370790321944575
+   }
+  }
+ },
+ "coin_flips": {
+  "before_costs": {
+   "mean_t": 0.10453029038807941,
+   "sd_t": 0.9897734075395236
+  },
+  "net": {
+   "mean_t": -2.333532501146643,
+   "sd_t": 0.9790129260995771
+  }
+ },
+ "signals": {
+  "mom_21": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.3311098426641245,
+    "t": -1.293025270678491,
+    "worst_fall_in_years_of_vol": 5.516127021456115
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.16062268962880702,
+    "t": -0.6272516548083227,
+    "worst_fall_in_years_of_vol": 3.789007986825745
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.5011110853358716,
+    "t": -1.9569013459188618,
+    "worst_fall_in_years_of_vol": 7.42394044786149
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.8220984702414283,
+    "t": -3.210397155383236,
+    "worst_fall_in_years_of_vol": 11.499186657574853
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.21786090447493398,
+    "t": -0.5589876655013857,
+    "worst_fall_in_years_of_vol": 2.1840964104122254
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.4240366718760468,
+    "t": -1.2483301615209241,
+    "worst_fall_in_years_of_vol": 4.676548910985723
+   }
+  },
+  "mom_63": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.24019276375313178,
+    "t": -0.9379827276290106,
+    "worst_fall_in_years_of_vol": 5.534206789077319
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.14954857982031974,
+    "t": -0.5840058735369764,
+    "worst_fall_in_years_of_vol": 4.67727665984
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.33086631423860985,
+    "t": -1.292074261775266,
+    "worst_fall_in_years_of_vol": 6.391059683191146
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.7101898317526968,
+    "t": -2.7733799516393507,
+    "worst_fall_in_years_of_vol": 11.192299267962017
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": 0.04778942679914851,
+    "t": 0.122618145676426,
+    "worst_fall_in_years_of_vol": 1.9969693199204361
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.47104350532471795,
+    "t": -1.3867145322215788,
+    "worst_fall_in_years_of_vol": 4.596985358204369
+   }
+  },
+  "mom_126": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.15000973964185574,
+    "t": -0.5858067602103227,
+    "worst_fall_in_years_of_vol": 4.4281233990075055
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.08153404975582297,
+    "t": -0.3184006428403867,
+    "worst_fall_in_years_of_vol": 4.082412892547617
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.21846527207264513,
+    "t": -0.8531341602011179,
+    "worst_fall_in_years_of_vol": 4.783020914900321
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.6266677073831403,
+    "t": -2.4472156292451688,
+    "worst_fall_in_years_of_vol": 10.301252909497233
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": 0.16753477221443178,
+    "t": 0.429860839126492,
+    "worst_fall_in_years_of_vol": 3.5401295688151078
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.3948705534459002,
+    "t": -1.1624674337295733,
+    "worst_fall_in_years_of_vol": 4.326810709050738
+   }
+  },
+  "mom_252": {
+   "net": {
+    "months": 183,
+    "sharpe": 0.10540705640175292,
+    "t": 0.4116277140500326,
+    "worst_fall_in_years_of_vol": 1.947702971494495
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": 0.1578949914193156,
+    "t": 0.6165996527799968,
+    "worst_fall_in_years_of_vol": 1.8800748079163936
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": 0.052926728752469766,
+    "t": 0.2066854830428882,
+    "worst_fall_in_years_of_vol": 2.1785221719660117
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.37203265837682936,
+    "t": -1.4528339747571615,
+    "worst_fall_in_years_of_vol": 6.285662034855121
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": 0.32295332372645685,
+    "t": 0.8286338704544208,
+    "worst_fall_in_years_of_vol": 1.990760596003775
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.04239322850670331,
+    "t": -0.1248022855075988,
+    "worst_fall_in_years_of_vol": 1.8863355317045583
+   }
+  },
+  "ewmac_8": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.39306703890529976,
+    "t": -1.534975856609853,
+    "worst_fall_in_years_of_vol": 6.142038733995214
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.29796939642537335,
+    "t": -1.163607690930687,
+    "worst_fall_in_years_of_vol": 4.870152066342191
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.4880713676953019,
+    "t": -1.9059796206807746,
+    "worst_fall_in_years_of_vol": 7.465224947623922
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.8699303175071784,
+    "t": -3.397186490185907,
+    "worst_fall_in_years_of_vol": 12.592528559735811
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.25213124355462085,
+    "t": -0.6469185261772128,
+    "worst_fall_in_years_of_vol": 2.139680784782342
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.5018846819119318,
+    "t": -1.4775084977063997,
+    "worst_fall_in_years_of_vol": 4.280154568878949
+   }
+  },
+  "ewmac_16": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.32817515737582104,
+    "t": -1.281564958267561,
+    "worst_fall_in_years_of_vol": 5.507315769328464
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.2663477624787249,
+    "t": -1.0401212627889618,
+    "worst_fall_in_years_of_vol": 4.923828743171491
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.38998891915442696,
+    "t": -1.5229554147165247,
+    "worst_fall_in_years_of_vol": 6.2346095845622935
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.8060797860612302,
+    "t": -3.1478421939198142,
+    "worst_fall_in_years_of_vol": 12.003336351305233
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.037105706514495164,
+    "t": -0.09520584848073851,
+    "worst_fall_in_years_of_vol": 2.075253294102856
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.541325271567188,
+    "t": -1.593618449793795,
+    "worst_fall_in_years_of_vol": 4.979111355495361
+   }
+  },
+  "ewmac_32": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.2219475072299873,
+    "t": -0.8667327232056491,
+    "worst_fall_in_years_of_vol": 4.902631000119082
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.1768262816432865,
+    "t": -0.6905287044481286,
+    "worst_fall_in_years_of_vol": 4.484505393964124
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.267065737242051,
+    "t": -1.0429250438702504,
+    "worst_fall_in_years_of_vol": 5.32073018880204
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.7101095636939035,
+    "t": -2.7730664948492634,
+    "worst_fall_in_years_of_vol": 11.037163348012031
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": 0.13554023980501526,
+    "t": 0.3477692448431961,
+    "worst_fall_in_years_of_vol": 3.009515055385657
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.5003059769298098,
+    "t": -1.472860916079539,
+    "worst_fall_in_years_of_vol": 4.6664671934435225
+   }
+  },
+  "range_20": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.1523573944526742,
+    "t": -0.5949746453229906,
+    "worst_fall_in_years_of_vol": 3.5874954259113827
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": 0.10602447353451101,
+    "t": 0.41403880503054413,
+    "worst_fall_in_years_of_vol": 2.1703781764192622
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.4086951892798073,
+    "t": -1.5960057348086119,
+    "worst_fall_in_years_of_vol": 6.751577217102143
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.6830139302229066,
+    "t": -2.6672546635815935,
+    "worst_fall_in_years_of_vol": 10.014366617402414
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.10908602928859963,
+    "t": -0.2798930124604614,
+    "worst_fall_in_years_of_vol": 2.0053667374708257
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.18413794667661199,
+    "t": -0.5420874371548219,
+    "worst_fall_in_years_of_vol": 3.1770362335643987
+   }
+  },
+  "range_55": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.1495007539761069,
+    "t": -0.5838191076448448,
+    "worst_fall_in_years_of_vol": 3.929540220006274
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.018234077662022067,
+    "t": -0.07120634957513232,
+    "worst_fall_in_years_of_vol": 2.791587621904637
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.28066391977202393,
+    "t": -1.0960276442190706,
+    "worst_fall_in_years_of_vol": 5.239976102672675
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.6475150178867547,
+    "t": -2.5286269792973592,
+    "worst_fall_in_years_of_vol": 10.00615616253112
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": 0.0053682001046765175,
+    "t": 0.013773731692198466,
+    "worst_fall_in_years_of_vol": 1.6101585479219984
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.27170341142732857,
+    "t": -0.7998731854305516,
+    "worst_fall_in_years_of_vol": 3.4166148852351292
+   }
+  },
+  "range_120": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.24611246960901467,
+    "t": -0.9610999180001966,
+    "worst_fall_in_years_of_vol": 4.740936865189269
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.15692063025117994,
+    "t": -0.6127946507811731,
+    "worst_fall_in_years_of_vol": 4.058656562710833
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.3353542280926882,
+    "t": -1.3096001256374223,
+    "worst_fall_in_years_of_vol": 5.593866148447908
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.7647434541910787,
+    "t": -2.986418657623804,
+    "worst_fall_in_years_of_vol": 11.401395538009812
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.012125219973138883,
+    "t": -0.0311108981338848,
+    "worst_fall_in_years_of_vol": 2.3942719470162404
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.4240095436533578,
+    "t": -1.2482502981957513,
+    "worst_fall_in_years_of_vol": 3.883264304704242
+   }
+  },
+  "accel_63": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.3020694644836437,
+    "t": -1.1796189685423375,
+    "worst_fall_in_years_of_vol": 6.312186879774482
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.19164880312806032,
+    "t": -0.7484125012594157,
+    "worst_fall_in_years_of_vol": 5.206236503264049
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.4123802386629666,
+    "t": -1.610396312683872,
+    "worst_fall_in_years_of_vol": 7.637626881752912
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.7699366237454689,
+    "t": -3.006698633038356,
+    "worst_fall_in_years_of_vol": 12.439076100135203
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.12960165857711647,
+    "t": -0.33253202885451727,
+    "worst_fall_in_years_of_vol": 2.0873958929233978
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.43893985161545246,
+    "t": -1.292203934723035,
+    "worst_fall_in_years_of_vol": 5.938989476403968
+   }
+  },
+  "relative_126": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.2100830475474495,
+    "t": -0.8204005270104748,
+    "worst_fall_in_years_of_vol": 4.3667303902294075
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.13288325050663305,
+    "t": -0.5189256821014268,
+    "worst_fall_in_years_of_vol": 4.078461789317132
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.28725697261963085,
+    "t": -1.1217743386521994,
+    "worst_fall_in_years_of_vol": 5.224667087213392
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.7501611993761589,
+    "t": -2.9294731321526966,
+    "worst_fall_in_years_of_vol": 11.65548493272573
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": 0.10038752192643007,
+    "t": 0.2575743760100871,
+    "worst_fall_in_years_of_vol": 3.382453457357745
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.4566067472344424,
+    "t": -1.3442138671754664,
+    "worst_fall_in_years_of_vol": 4.407051047391382
+   }
+  },
+  "rev_1": {
+   "net": {
+    "months": 183,
+    "sharpe": -1.1690379019850186,
+    "t": -4.565238947550544,
+    "worst_fall_in_years_of_vol": 17.129248827816443
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.014719112277172399,
+    "t": -0.0574799709462097,
+    "worst_fall_in_years_of_vol": 3.192913333668928
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -2.309847271111247,
+    "t": -9.020241950295246,
+    "worst_fall_in_years_of_vol": 33.73381900243765
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -1.6143047148703191,
+    "t": -6.304061438065247,
+    "worst_fall_in_years_of_vol": 23.722135659972988
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.8714401749326158,
+    "t": -2.2359418280380283,
+    "worst_fall_in_years_of_vol": 6.137782432264647
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -1.3853623976523881,
+    "t": -4.07839646975616,
+    "worst_fall_in_years_of_vol": 12.183942856114408
+   }
+  },
+  "rev_5": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.4048982075218751,
+    "t": -1.5811780470364554,
+    "worst_fall_in_years_of_vol": 6.776922484930972
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": 0.0007549494949216003,
+    "t": 0.002948172024018661,
+    "worst_fall_in_years_of_vol": 3.195425457616906
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.8103457899744337,
+    "t": -3.1645014717600715,
+    "worst_fall_in_years_of_vol": 12.194168382338585
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.8449592131871357,
+    "t": -3.2996712104745844,
+    "worst_fall_in_years_of_vol": 12.81212250960525
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.09449336005980948,
+    "t": -0.24245113125054552,
+    "worst_fall_in_years_of_vol": 2.5830266685610845
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.6327405880809445,
+    "t": -1.8627378547835176,
+    "worst_fall_in_years_of_vol": 6.149808315848012
+   }
+  },
+  "relative_rev_5": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.3407676253869815,
+    "t": -1.3307401178690765,
+    "worst_fall_in_years_of_vol": 5.965829222114662
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": 0.11741365544988824,
+    "t": 0.4585149822122526,
+    "worst_fall_in_years_of_vol": 2.219557760616863
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.7992725870662729,
+    "t": -3.121259232047716,
+    "worst_fall_in_years_of_vol": 11.921979952609806
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.8369976951654804,
+    "t": -3.268580488700405,
+    "worst_fall_in_years_of_vol": 12.591232010484164
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.19419607820973697,
+    "t": -0.498268437238013,
+    "worst_fall_in_years_of_vol": 2.882443883918716
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.4395585123630624,
+    "t": -1.2940252226497932,
+    "worst_fall_in_years_of_vol": 4.650398160659842
+   }
+  },
+  "value_5y": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.20807639158073235,
+    "t": -0.8125642849536205,
+    "worst_fall_in_years_of_vol": 4.471875556348303
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.17201098651202174,
+    "t": -0.6717243758289508,
+    "worst_fall_in_years_of_vol": 4.012907050940658
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.24409776478097353,
+    "t": -0.9532322441350687,
+    "worst_fall_in_years_of_vol": 4.930794705899825
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.7411995300957305,
+    "t": -2.894476694856172,
+    "worst_fall_in_years_of_vol": 12.187544587523911
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": 0.12390636984945745,
+    "t": 0.31791905293805695,
+    "worst_fall_in_years_of_vol": 2.9809922738486234
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.38173408656742014,
+    "t": -1.1237947223631826,
+    "worst_fall_in_years_of_vol": 3.7105053907702183
+   }
+  },
+  "skew_1y": {
+   "net": {
+    "months": 183,
+    "sharpe": 0.20964345036683033,
+    "t": 0.8186838451417447,
+    "worst_fall_in_years_of_vol": 2.8437303078167795
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": 0.24782963005676545,
+    "t": 0.9678056439154592,
+    "worst_fall_in_years_of_vol": 2.5800039889063333
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": 0.17147152477516023,
+    "t": 0.6696177104012075,
+    "worst_fall_in_years_of_vol": 3.176658211530143
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.3077220656362262,
+    "t": -1.2016930817023312,
+    "worst_fall_in_years_of_vol": 7.147357000972014
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.06651678894445658,
+    "t": -0.170668824947379,
+    "worst_fall_in_years_of_vol": 2.6703590129555703
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": 0.4126553827797723,
+    "t": 1.2148245536379771,
+    "worst_fall_in_years_of_vol": 2.552727632538526
+   }
+  },
+  "same_month": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.29338472757906525,
+    "t": -1.1457039867451784,
+    "worst_fall_in_years_of_vol": 5.365340126162189
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": -0.19423514542423626,
+    "t": -0.7585124907996615,
+    "worst_fall_in_years_of_vol": 4.2912906909359
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -0.39244338235515785,
+    "t": -1.5325403999255416,
+    "worst_fall_in_years_of_vol": 6.4388512727912
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -0.816532041395158,
+    "t": -3.188659555836966,
+    "worst_fall_in_years_of_vol": 12.243061272789305
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -0.3865134863702962,
+    "t": -0.9917165815117228,
+    "worst_fall_in_years_of_vol": 4.975822355703621
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.24511754799772065,
+    "t": -0.7216065226855023,
+    "worst_fall_in_years_of_vol": 4.043860945748838
+   }
+  },
+  "same_weekday": {
+   "net": {
+    "months": 183,
+    "sharpe": -0.7087741161173233,
+    "t": -2.7678514053481753,
+    "worst_fall_in_years_of_vol": 14.614258993128786
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": 0.649822652349242,
+    "t": 2.5376385799537347,
+    "worst_fall_in_years_of_vol": 3.671974288208485
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": -2.0626433866823093,
+    "t": -8.054879921173256,
+    "worst_fall_in_years_of_vol": 33.78574366244766
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": -1.2542439622544264,
+    "t": -4.897979249852756,
+    "worst_fall_in_years_of_vol": 21.01794797386134
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": -1.3249405802449699,
+    "t": -3.3995334943833386,
+    "worst_fall_in_years_of_vol": 10.014264440640213
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": -0.3597479482352446,
+    "t": -1.0590692836552564,
+    "worst_fall_in_years_of_vol": 6.174694600755584
+   }
+  },
+  "long_indices": {
+   "net": {
+    "months": 183,
+    "sharpe": 0.6417680652731583,
+    "t": 2.5061844119034626,
+    "worst_fall_in_years_of_vol": 1.7109180994841455
+   },
+   "before_costs": {
+    "months": 183,
+    "sharpe": 0.6522249563225719,
+    "t": 2.5470198768682994,
+    "worst_fall_in_years_of_vol": 1.7008045921395571
+   },
+   "double_costs": {
+    "months": 183,
+    "sharpe": 0.6313122703673814,
+    "t": 2.4653532275163674,
+    "worst_fall_in_years_of_vol": 1.7210293450931582
+   },
+   "with_financing": {
+    "months": 183,
+    "sharpe": 0.4759846429113123,
+    "t": 1.8587794515173108,
+    "worst_fall_in_years_of_vol": 1.8655556824034865
+   },
+   "first_half": {
+    "months": 79,
+    "sharpe": 0.4457884586940527,
+    "t": 1.1438043481616043,
+    "worst_fall_in_years_of_vol": 1.588450086330885
+   },
+   "second_half": {
+    "months": 104,
+    "sharpe": 0.7687703918878998,
+    "t": 2.2631987540890255,
+    "worst_fall_in_years_of_vol": 1.661616999640566
+   }
+  }
+ },
+ "signals_significant": 0,
+ "by_year": {
+  "2010": 176.73314563957217,
+  "2011": -274.66225941605325,
+  "2012": -118.8635797316402,
+  "2013": 199.73491453124313,
+  "2014": -186.8999682543002,
+  "2015": -40.040579796673455,
+  "2016": 35.54284524615473,
+  "2017": 25.318251186590654,
+  "2018": -264.556248309704,
+  "2019": 121.35432096552603,
+  "2020": -5.496847967346277,
+  "2021": 117.98808458751708,
+  "2022": 125.95747853133432,
+  "2023": 69.28866544848137,
+  "2024": -513.9388106752214,
+  "2025": 28.378116633585268
+ },
+ "smallest_book": {
+  "markets": 35,
+  "each": {
+   "AUDCAD": 2.338091482096689,
+   "AUDJPY": 4.510674274439378,
+   "AUDNZD": 1.6018363521725465,
+   "AUDUSD": 3.3507360340959798,
+   "CADCHF": 2.8845305048818632,
+   "CADJPY": 4.6230495868200965,
+   "CHFJPY": 5.811198834610994,
+   "EURAUD": 4.233358837737842,
+   "EURCAD": 3.7314357190994456,
+   "EURCHF": 3.7415012613819756,
+   "EURGBP": 2.9450540774849667,
+   "EURJPY": 6.653983740543827,
+   "EURNZD": 4.331631617789188,
+   "EURUSD": 4.600814849021465,
+   "GBPAUD": 5.061110995248204,
+   "GBPCAD": 4.517311895525387,
+   "GBPCHF": 5.5248116130932,
+   "GBPJPY": 8.3233570099315,
+   "GBPNZD": 5.213208037715325,
+   "GBPUSD": 5.523565077602639,
+   "NZDCAD": 2.411270065893876,
+   "NZDCHF": 2.834127200899845,
+   "NZDJPY": 3.884421288976653,
+   "NZDUSD": 3.2845033623797266,
+   "USDCAD": 3.153526713556377,
+   "USDCHF": 4.4893586489233295,
+   "USDJPY": 6.7145679004416685,
+   "XAUUSD": 28.962406170659953,
+   "XAGUSD": 31.19932523378632,
+   "BRENT": 11.425209045399315,
+   "WTI": 15.19783285824104,
+   "GER40": 51.86927605526365,
+   "JAP225": 0.3519561040958014,
+   "US100": 46.53025729064975,
+   "US500": 23.402223406175054
+  },
+  "all_independent": 90.20650294586413
+ },
+ "race": {
+  "0.0": [
+   {
+    "daily_swing": 25,
+    "payout": 0.0,
+    "lost": 0.47625,
+    "neither": 0.52375,
+    "days": null
+   },
+   {
+    "daily_swing": 40,
+    "payout": 0.00025,
+    "lost": 0.67525,
+    "neither": 0.3245,
+    "days": 440.0
+   },
+   {
+    "daily_swing": 50,
+    "payout": 0.05825,
+    "lost": 0.7705,
+    "neither": 0.17125,
+    "days": 375.80257510729615
+   },
+   {
+    "daily_swing": 60,
+    "payout": 0.12575,
+    "lost": 0.81675,
+    "neither": 0.0575,
+    "days": 281.9403578528827
+   },
+   {
+    "daily_swing": 80,
+    "payout": 0.13075,
+    "lost": 0.864,
+    "neither": 0.00525,
+    "days": 199.92734225621416
+   },
+   {
+    "daily_swing": 100,
+    "payout": 0.1135,
+    "lost": 0.886,
+    "neither": 0.0005,
+    "days": 145.15859030837004
+   },
+   {
+    "daily_swing": 150,
+    "payout": 0.083,
+    "lost": 0.917,
+    "neither": 0.0,
+    "days": 80.29819277108433
+   }
+  ],
+  "0.5": [
+   {
+    "daily_swing": 25,
+    "payout": 0.0,
+    "lost": 0.2675,
+    "neither": 0.7325,
+    "days": null
+   },
+   {
+    "daily_swing": 40,
+    "payout": 0.00025,
+    "lost": 0.46825,
+    "neither": 0.5315,
+    "days": 440.0
+   },
+   {
+    "daily_swing": 50,
+    "payout": 0.1525,
+    "lost": 0.5795,
+    "neither": 0.268,
+    "days": 368.64262295081966
+   },
+   {
+    "daily_swing": 60,
+    "payout": 0.271,
+    "lost": 0.65125,
+    "neither": 0.07775,
+    "days": 272.93357933579335
+   },
+   {
+    "daily_swing": 80,
+    "payout": 0.24275,
+    "lost": 0.7495,
+    "neither": 0.00775,
+    "days": 196.7621009268795
+   },
+   {
+    "daily_swing": 100,
+    "payout": 0.19675,
+    "lost": 0.80325,
+    "neither": 0.0,
+    "days": 143.77890724269378
+   },
+   {
+    "daily_swing": 150,
+    "payout": 0.1295,
+    "lost": 0.8705,
+    "neither": 0.0,
+    "days": 81.44787644787645
+   }
+  ],
+  "1.0": [
+   {
+    "daily_swing": 25,
+    "payout": 0.0,
+    "lost": 0.1185,
+    "neither": 0.8815,
+    "days": null
+   },
+   {
+    "daily_swing": 40,
+    "payout": 0.0005,
+    "lost": 0.28175,
+    "neither": 0.71775,
+    "days": 395.0
+   },
+   {
+    "daily_swing": 50,
+    "payout": 0.309,
+    "lost": 0.3995,
+    "neither": 0.2915,
+    "days": 363.2046925566343
+   },
+   {
+    "daily_swing": 60,
+    "payout": 0.46025,
+    "lost": 0.474,
+    "neither": 0.06575,
+    "days": 259.09505703422053
+   },
+   {
+    "daily_swing": 80,
+    "payout": 0.3865,
+    "lost": 0.606,
+    "neither": 0.0075,
+    "days": 185.10478654592498
+   },
+   {
+    "daily_swing": 100,
+    "payout": 0.3055,
+    "lost": 0.69425,
+    "neither": 0.00025,
+    "days": 135.96481178396073
+   },
+   {
+    "daily_swing": 150,
+    "payout": 0.19125,
+    "lost": 0.80875,
+    "neither": 0.0,
+    "days": 81.12941176470588
+   }
+  ],
+  "1.5": [
+   {
+    "daily_swing": 25,
+    "payout": 0.0,
+    "lost": 0.04625,
+    "neither": 0.95375,
+    "days": null
+   },
+   {
+    "daily_swing": 40,
+    "payout": 0.001,
+    "lost": 0.1565,
+    "neither": 0.8425,
+    "days": 421.75
+   },
+   {
+    "daily_swing": 50,
+    "payout": 0.49,
+    "lost": 0.24875,
+    "neither": 0.26125,
+    "days": 354.0464285714286
+   },
+   {
+    "daily_swing": 60,
+    "payout": 0.65325,
+    "lost": 0.318,
+    "neither": 0.02875,
+    "days": 238.5859165709912
+   },
+   {
+    "daily_swing": 80,
+    "payout": 0.53475,
+    "lost": 0.4625,
+    "neither": 0.00275,
+    "days": 170.9654043945769
+   },
+   {
+    "daily_swing": 100,
+    "payout": 0.43,
+    "lost": 0.56975,
+    "neither": 0.00025,
+    "days": 128.12209302325581
+   },
+   {
+    "daily_swing": 150,
+    "payout": 0.271,
+    "lost": 0.729,
+    "neither": 0.0,
+    "days": 76.42158671586716
+   }
+  ],
+  "2.0": [
+   {
+    "daily_swing": 25,
+    "payout": 0.0,
+    "lost": 0.018,
+    "neither": 0.982,
+    "days": null
+   },
+   {
+    "daily_swing": 40,
+    "payout": 0.00125,
+    "lost": 0.08225,
+    "neither": 0.9165,
+    "days": 413.4
+   },
+   {
+    "daily_swing": 50,
+    "payout": 0.647,
+    "lost": 0.1405,
+    "neither": 0.2125,
+    "days": 336.45942812983
+   },
+   {
+    "daily_swing": 60,
+    "payout": 0.783,
+    "lost": 0.20625,
+    "neither": 0.01075,
+    "days": 209.7014687100894
+   },
+   {
+    "daily_swing": 80,
+    "payout": 0.665,
+    "lost": 0.3345,
+    "neither": 0.0005,
+    "days": 151.0481203007519
+   },
+   {
+    "daily_swing": 100,
+    "payout": 0.54375,
+    "lost": 0.45625,
+    "neither": 0.0,
+    "days": 117.86206896551724
+   },
+   {
+    "daily_swing": 150,
+    "payout": 0.35125,
+    "lost": 0.64875,
+    "neither": 0.0,
+    "days": 74.96797153024912
+   }
+  ],
+  "3.0": [
+   {
+    "daily_swing": 25,
+    "payout": 0.0,
+    "lost": 0.0035,
+    "neither": 0.9965,
+    "days": null
+   },
+   {
+    "daily_swing": 40,
+    "payout": 0.00475,
+    "lost": 0.02425,
+    "neither": 0.971,
+    "days": 409.05263157894734
+   },
+   {
+    "daily_swing": 50,
+    "payout": 0.82175,
+    "lost": 0.05125,
+    "neither": 0.127,
+    "days": 299.4730757529662
+   },
+   {
+    "daily_swing": 60,
+    "payout": 0.91875,
+    "lost": 0.08075,
+    "neither": 0.0005,
+    "days": 161.01006802721088
+   },
+   {
+    "daily_swing": 80,
+    "payout": 0.831,
+    "lost": 0.169,
+    "neither": 0.0,
+    "days": 117.00601684717208
+   },
+   {
+    "daily_swing": 100,
+    "payout": 0.7345,
+    "lost": 0.2655,
+    "neither": 0.0,
+    "days": 97.27910142954391
+   },
+   {
+    "daily_swing": 150,
+    "payout": 0.51975,
+    "lost": 0.48025,
+    "neither": 0.0,
+    "days": 68.31313131313131
+   }
+  ],
+  "4.0": [
+   {
+    "daily_swing": 25,
+    "payout": 0.0,
+    "lost": 0.0005,
+    "neither": 0.9995,
+    "days": null
+   },
+   {
+    "daily_swing": 40,
+    "payout": 0.01475,
+    "lost": 0.007,
+    "neither": 0.97825,
+    "days": 412.35593220338984
+   },
+   {
+    "daily_swing": 50,
+    "payout": 0.9175,
+    "lost": 0.01825,
+    "neither": 0.06425,
+    "days": 270.30953678474117
+   },
+   {
+    "daily_swing": 60,
+    "payout": 0.96725,
+    "lost": 0.03275,
+    "neither": 0.0,
+    "days": 128.7627293874386
+   },
+   {
+    "daily_swing": 80,
+    "payout": 0.91625,
+    "lost": 0.08375,
+    "neither": 0.0,
+    "days": 92.19017735334243
+   },
+   {
+    "daily_swing": 100,
+    "payout": 0.84675,
+    "lost": 0.15325,
+    "neither": 0.0,
+    "days": 79.04074402125775
+   },
+   {
+    "daily_swing": 150,
+    "payout": 0.658,
+    "lost": 0.342,
+    "neither": 0.0,
+    "days": 59.8161094224924
+   }
+  ]
+ }
+}

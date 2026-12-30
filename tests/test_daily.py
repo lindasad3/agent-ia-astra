@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from apex.daily import m1_to_daily, run, trend_trades, wanted_position
+from apex.daily import join_seams, m1_to_daily, run, trend_trades, wanted_position
 
 RULES = ("donchian_20_10", "momentum_63")
 
@@ -48,3 +48,13 @@ def test_day_ends_at_five_pm_new_york():
     m = pd.DataFrame({"ts": ts, "open": 1.0, "high": 1.0, "low": 1.0, "close": np.arange(240.0)})
     out = m1_to_daily(m)
     assert list(out.index.strftime("%m-%d")) == ["07-02"] and out.n.iloc[0] == 180
+
+
+def test_a_seam_removes_the_false_jump_and_keeps_real_moves(d):
+    broken = d.copy()
+    broken.iloc[600:, :4] /= 4
+    fixed = join_seams(broken, (str(d.index[600].date()),))
+    a, b = d.c.pct_change(), fixed.c.pct_change()
+    keep = np.arange(len(d)) != 600
+    np.testing.assert_allclose(a[keep][1:], b[keep][1:])
+    assert abs(b.iloc[600]) < 0.02 and fixed.c.iloc[-1] == broken.c.iloc[-1]
