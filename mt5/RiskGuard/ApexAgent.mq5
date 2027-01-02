@@ -12,6 +12,7 @@
 #include "GuardCore.mqh"
 #include "GuardTime.mqh"
 #include "GuardFiles.mqh"
+#include "AgentTools.mqh"
 #include "AgentCore.mqh"
 
 enum ENUM_AGENT_MODE
@@ -47,8 +48,6 @@ CTrade      trade;
 AgentMarket g_market[AG_SYMBOLS];
 int         g_markets = 0;
 bool        g_trained = false;
-string      g_noteKey[];
-ulong       g_noteAt[];
 ulong       g_nextOrder = 0;
 long        g_reportDay = 0;
 string      g_lastAction = "nothing yet";
@@ -61,32 +60,6 @@ string Key(const string name)
 double Published(const string name)
   {
    return GlobalVariableCheck(Key(name)) ? GlobalVariableGet(Key(name)) : 0.0;
-  }
-
-string Money(double x)
-  {
-   return x < 0.0 ? StringFormat("-$%.2f", -x) : StringFormat("$%.2f", x);
-  }
-
-void Notify(const string key, const string text, int quietSeconds)
-  {
-   ulong now = GetTickCount64();
-   int n = ArraySize(g_noteKey), at = -1;
-   for(int i = 0; i < n; i++)
-      if(g_noteKey[i] == key)
-         at = i;
-   if(at >= 0 && now - g_noteAt[at] < (ulong)quietSeconds * 1000)
-      return;
-   if(at < 0)
-     {
-      ArrayResize(g_noteKey, n + 1);
-      ArrayResize(g_noteAt, n + 1);
-      at = n;
-      g_noteKey[at] = key;
-     }
-   g_noteAt[at] = now;
-   Print("ApexAgent: ", text);
-   PutMessage(DIR_OUT, "AGENT. " + text);
   }
 
 //+------------------------------------------------------------------+
@@ -443,27 +416,10 @@ void ShowPanel()
            : "STOPPED: " + why, "\nLast trade: ", g_lastAction, "\n\n", League(), "\n\n", Results());
   }
 
-string FindSymbol(const string wanted)
-  {
-   string w = wanted;
-   StringTrimLeft(w);
-   StringTrimRight(w);
-   StringToUpper(w);
-   if(w == "")
-      return "";
-   for(int i = 0; i < SymbolsTotal(false); i++)
-     {
-      string name = SymbolName(i, false), upper = name;
-      StringToUpper(upper);
-      if(StringFind(upper, w) == 0 && SymbolSelect(name, true))
-         return name;
-     }
-   return "";
-  }
-
 int OnInit()
   {
    g_fileTag = "a";
+   g_speaker = "AGENT";
    if(InpAccount != AccountInfoInteger(ACCOUNT_LOGIN))
      {
       Alert("ApexAgent: type the number of your DEMO account in InpAccount. This account is ", AccountInfoInteger(ACCOUNT_LOGIN), ".");

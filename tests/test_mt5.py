@@ -31,12 +31,13 @@ def built(tmp_path_factory):
     jobs = []
     for program, include, source in [("scenarios", "guard.inc", "RiskGuard.mq5"),
                                      ("bridge", "bridge.inc", "TelegramBridge.mq5"),
-                                     ("agent", "agent.inc", "ApexAgent.mq5"), ("core", None, None)]:
+                                     ("agent", "agent.inc", "ApexAgent.mq5"), ("macro", "macro.inc", "ApexMacro.mq5"),
+                                     ("core", None, None)]:
         if source:
             (out / include).write_text(to_cpp(GUARD / source))
         jobs.append(subprocess.Popen(["g++", "-std=c++17", "-O1", "-w", f"-I{out}", f"-I{HERE}", f"-I{GUARD}",
                                       str(HERE / f"{program}.cpp"), "-o", str(out / program)]))
-    assert [j.wait() for j in jobs] == [0, 0, 0, 0]
+    assert [j.wait() for j in jobs] == [0, 0, 0, 0, 0]
     return out
 
 
@@ -59,6 +60,12 @@ def test_bridge(built, name):
 @pytest.mark.parametrize("name", names("agent.cpp"))
 def test_agent(built, name):
     r = run(built / "agent", name)
+    assert r.returncode == 0, r.stdout
+
+
+@pytest.mark.parametrize("name", names("macro.cpp"))
+def test_macro(built, name):
+    r = run(built / "macro", name)
     assert r.returncode == 0, r.stdout
 
 

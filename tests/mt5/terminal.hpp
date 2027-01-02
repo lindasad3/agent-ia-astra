@@ -28,23 +28,26 @@ enum { INVALID_HANDLE = -1, WHOLE_ARRAY = -1, CP_UTF8 = 65001 };
 enum { FILE_READ = 1, FILE_WRITE = 2, FILE_TXT = 4, FILE_ANSI = 8, FILE_REWRITE = 16 };
 enum { INIT_SUCCEEDED, INIT_FAILED, INIT_PARAMETERS_INCORRECT };
 enum { TIME_DATE = 1, TIME_MINUTES = 2 };
-enum AccI { ACCOUNT_LOGIN, ACCOUNT_MARGIN_MODE, ACCOUNT_TRADE_ALLOWED, ACCOUNT_TRADE_EXPERT };
+enum { ACCOUNT_CURRENCY };
+enum { ACCOUNT_TRADE_MODE_DEMO, ACCOUNT_TRADE_MODE_CONTEST, ACCOUNT_TRADE_MODE_REAL };
+enum { DEAL_REASON_CLIENT, DEAL_REASON_EXPERT, DEAL_REASON_SL };
+enum AccI { ACCOUNT_TRADE_MODE, ACCOUNT_LOGIN, ACCOUNT_MARGIN_MODE, ACCOUNT_TRADE_ALLOWED, ACCOUNT_TRADE_EXPERT };
 enum AccD { ACCOUNT_BALANCE, ACCOUNT_EQUITY, ACCOUNT_CREDIT };
 enum { ACCOUNT_MARGIN_MODE_RETAIL_NETTING = 0, ACCOUNT_MARGIN_MODE_RETAIL_HEDGING = 2 };
 enum TermI { TERMINAL_TRADE_ALLOWED, TERMINAL_CONNECTED };
 enum { MQL_TRADE_ALLOWED };
-enum { PERIOD_H1, CALENDAR_IMPORTANCE_HIGH = 3 };
+enum { PERIOD_H1, PERIOD_D1, CALENDAR_IMPORTANCE_HIGH = 3 };
 enum PosI { POSITION_MAGIC, POSITION_IDENTIFIER, POSITION_TYPE, POSITION_TIME };
 enum PosD { POSITION_VOLUME, POSITION_PRICE_OPEN, POSITION_SL, POSITION_TP, POSITION_PROFIT, POSITION_SWAP };
 enum PosS { POSITION_SYMBOL };
 enum { POSITION_TYPE_BUY, POSITION_TYPE_SELL };
 enum OrdT { ORDER_TYPE_BUY, ORDER_TYPE_SELL };
-enum DealI { DEAL_MAGIC, DEAL_TYPE, DEAL_TIME, DEAL_POSITION_ID, DEAL_ENTRY };
+enum DealI { DEAL_REASON, DEAL_MAGIC, DEAL_TYPE, DEAL_TIME, DEAL_POSITION_ID, DEAL_ENTRY };
 enum { DEAL_SYMBOL };
 enum DealD { DEAL_PROFIT, DEAL_SWAP, DEAL_COMMISSION, DEAL_FEE, DEAL_VOLUME };
 enum { DEAL_TYPE_BUY, DEAL_TYPE_SELL, DEAL_TYPE_BALANCE, DEAL_TYPE_CREDIT };
 enum { DEAL_ENTRY_IN, DEAL_ENTRY_OUT, DEAL_ENTRY_INOUT, DEAL_ENTRY_OUT_BY };
-enum SymD { SYMBOL_ASK, SYMBOL_BID, SYMBOL_POINT, SYMBOL_TRADE_TICK_SIZE, SYMBOL_VOLUME_STEP, SYMBOL_VOLUME_MIN, SYMBOL_VOLUME_MAX };
+enum SymD { SYMBOL_ASK, SYMBOL_BID, SYMBOL_POINT, SYMBOL_TRADE_TICK_SIZE, SYMBOL_VOLUME_STEP, SYMBOL_VOLUME_MIN, SYMBOL_VOLUME_MAX, SYMBOL_TRADE_CONTRACT_SIZE };
 enum SymI { SYMBOL_DIGITS, SYMBOL_TRADE_STOPS_LEVEL };
 enum { SYMBOL_CURRENCY_BASE, SYMBOL_CURRENCY_PROFIT };
 struct MqlRates { long time; double open, high, low, close; int spread; };
@@ -58,6 +61,7 @@ inline double MathFloor(double x) { return std::floor(x); }
 inline double MathRound(double x) { return std::round(x); }
 inline double MathSqrt(double x) { return std::sqrt(x); }
 inline double MathPow(double x, double y) { return std::pow(x, y); }
+inline double MathLog(double x) { return std::log(x); }
 inline double MathAbs(double x) { return std::fabs(x); }
 inline double NormalizeDouble(double x, int d) { double k = std::pow(10, d); return std::round(x * k) / k; }
 
@@ -97,7 +101,7 @@ inline string CharArrayToString(const Arr<char> &a, int, int, uint) { return str
 // --- the simulated world
 struct Sym { double bid, spread, point, contract, step, min, max; int digits, stopsLevel; string base; bool yen; };
 struct Pos { ulong ticket; long id; string symbol; int dir; double volume, open, sl, tp, swap; long time; long magic = 0; string note = ""; };
-struct Deal { ulong ticket; int type, entry; long time, id; double volume, profit, swap, commission; string symbol; long magic = 0; };
+struct Deal { ulong ticket; int type, entry; long time, id; double volume, profit, swap, commission; string symbol; long magic = 0; int reason = 0; };
 struct Order { ulong ticket; };
 
 struct World {
@@ -113,6 +117,7 @@ struct World {
   std::map<string, string> files;
   double credit = 0, balance = 0;
   ulong next = 1;
+  int tradeMode = ACCOUNT_TRADE_MODE_DEMO;
   bool connected = true, algo = true, hedging = true, traded = false;
   int hiddenDeals = 0;               // newest deals the terminal has not received yet
   int hiddenOld = 0;                 // oldest deals it does not show at all
@@ -171,7 +176,7 @@ inline void price(const string &sym, double bid) {
     Pos p = W.pos[i];
     double x = exitPrice(p);
     if (p.symbol == sym && ((p.sl > 0 && p.dir * (x - p.sl) <= 1e-9) || (p.tp > 0 && p.dir * (x - p.tp) >= -1e-9)))
-      closeAt(p.ticket, p.volume, x);
+      { closeAt(p.ticket, p.volume, x); W.deals.back().reason = p.sl > 0 && p.dir * (x - p.sl) <= 1e-9 ? DEAL_REASON_SL : 0; }
     else
       i++;
   }
@@ -194,7 +199,8 @@ inline void ResetLastError() {}
 inline int GetLastError() { return 4014; }
 inline long TerminalInfoInteger(TermI p) { return p == TERMINAL_CONNECTED ? W.connected : W.algo; }
 inline long MQLInfoInteger(int) { return W.algo; }
-inline long AccountInfoInteger(AccI p) { return p == ACCOUNT_LOGIN ? 777 : p == ACCOUNT_MARGIN_MODE ? (W.hedging ? 2 : 0) : 1; }
+inline long AccountInfoInteger(AccI p) { return p == ACCOUNT_TRADE_MODE ? W.tradeMode : p == ACCOUNT_LOGIN ? 777 : p == ACCOUNT_MARGIN_MODE ? (W.hedging ? 2 : 0) : 1; }
+inline string AccountInfoString(int) { return "USD"; }
 inline double AccountInfoDouble(AccD p) { return p == ACCOUNT_BALANCE ? W.balance : p == ACCOUNT_CREDIT ? W.credit : equity(); }
 inline bool GlobalVariableCheck(const string &k) { return W.gv.count(k); }
 inline double GlobalVariableGet(const string &k) { return W.gv.count(k) ? W.gv[k] : 0; }
@@ -219,13 +225,13 @@ inline bool HistorySelect(long, long) { return true; }
 inline int HistoryDealsTotal() { return std::max(0, (int)W.deals.size() - W.hiddenDeals - W.hiddenOld); }
 inline ulong HistoryDealGetTicket(int i) { return W.deals[i + W.hiddenOld].ticket; }
 inline const Deal &dealOf(ulong t) { for (auto &d : W.deals) if (d.ticket == t) return d; abort(); }
-inline long HistoryDealGetInteger(ulong t, DealI p) { const Deal &d = dealOf(t); return p == DEAL_MAGIC ? d.magic : p == DEAL_TYPE ? d.type : p == DEAL_TIME ? d.time : p == DEAL_ENTRY ? d.entry : d.id; }
+inline long HistoryDealGetInteger(ulong t, DealI p) { const Deal &d = dealOf(t); return p == DEAL_REASON ? d.reason : p == DEAL_MAGIC ? d.magic : p == DEAL_TYPE ? d.type : p == DEAL_TIME ? d.time : p == DEAL_ENTRY ? d.entry : d.id; }
 inline string HistoryDealGetString(ulong t, int) { return dealOf(t).symbol; }
 inline double HistoryDealGetDouble(ulong t, DealD p) { const Deal &d = dealOf(t); return p == DEAL_PROFIT ? d.profit : p == DEAL_SWAP ? d.swap : p == DEAL_COMMISSION ? d.commission : p == DEAL_VOLUME ? d.volume : 0; }
 
 inline double SymbolInfoDouble(const string &n, SymD p) {
   const Sym &s = W.syms[n];
-  switch (p) { case SYMBOL_ASK: return s.bid + s.spread; case SYMBOL_BID: return s.bid; case SYMBOL_POINT: case SYMBOL_TRADE_TICK_SIZE: return s.point; case SYMBOL_VOLUME_STEP: return s.step; case SYMBOL_VOLUME_MIN: return s.min; default: return s.max; }
+  switch (p) { case SYMBOL_ASK: return s.bid + s.spread; case SYMBOL_BID: return s.bid; case SYMBOL_POINT: case SYMBOL_TRADE_TICK_SIZE: return s.point; case SYMBOL_VOLUME_STEP: return s.step; case SYMBOL_VOLUME_MIN: return s.min; case SYMBOL_TRADE_CONTRACT_SIZE: return s.contract; default: return s.max; }
 }
 inline long SymbolInfoInteger(const string &n, SymI p) { return p == SYMBOL_DIGITS ? W.syms[n].digits : W.syms[n].stopsLevel; }
 inline string SymbolInfoString(const string &n, int p) { return p == SYMBOL_CURRENCY_PROFIT ? (W.syms[n].yen ? "JPY" : "USD") : W.syms[n].base; }
@@ -242,8 +248,8 @@ inline bool OrderCalcProfit(int type, const string &n, double vol, double a, dou
 }
 static string _Symbol = "EURUSD";
 
-inline int CopyRates(const string &s, int, int, int count, Arr<MqlRates> &out) {
-  auto &v = W.rates[s].v;
+inline int CopyRates(const string &s, int frame, int, int count, Arr<MqlRates> &out) {
+  auto &v = W.rates[frame == PERIOD_D1 ? s + " D1" : s].v;
   out.v.assign(v.size() > (size_t)count ? v.end() - count : v.begin(), v.end());
   return (int)out.v.size();
 }
