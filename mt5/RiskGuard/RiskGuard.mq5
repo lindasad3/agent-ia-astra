@@ -9,6 +9,7 @@
 
 #include <Trade\Trade.mqh>
 #include "GuardCore.mqh"
+#include "GuardTime.mqh"
 #include "GuardFiles.mqh"
 
 enum ENUM_GUARD_MODE
@@ -170,23 +171,6 @@ bool Due(ulong ticket)
    g_tryTicket[n] = ticket;
    g_tryAt[n] = now;
    return true;
-  }
-
-//+------------------------------------------------------------------+
-//| Time                                                             |
-//+------------------------------------------------------------------+
-long NewYorkNow()
-  {
-   long utc = (long)TimeGMT();
-   return utc + GuardNewYorkOffset(utc);
-  }
-
-// Server time minus New York time, to the nearest quarter of an hour. Most servers keep
-// this constant all year, so today's value is used for past deals as well.
-long ServerMinusNewYork()
-  {
-   double diff = (double)((long)TimeTradeServer() - NewYorkNow());
-   return (long)MathRound(diff / 900.0) * 900;
   }
 
 //+------------------------------------------------------------------+
@@ -975,7 +959,17 @@ void ShowPanel()
 //+------------------------------------------------------------------+
 //| One pass over everything                                         |
 //+------------------------------------------------------------------+
+// Other programs (the agent) may only risk what is published here. Anything unclear means 0.
+double g_budget = 0.0;
+
 void Check()
+  {
+   g_budget = 0.0;
+   CheckAll();
+   GlobalVariableSet(Key("BUDGET"), g_budget);
+  }
+
+void CheckAll()
   {
    GlobalVariableSet("RG_HEARTBEAT", (double)(long)TimeLocal());
    if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) == 0 || TimeTradeServer() == 0)
@@ -1037,6 +1031,13 @@ void Check()
          if(!g_pos[i].accepted)
             JudgeNew(i);
    PartialRule();
+   GlobalVariableSet(Key("REMAINING"), GuardRemaining(g_facts));
+   for(int i = 0; i < ArraySize(g_pos); i++)
+      if(!g_pos[i].accepted)
+         return;
+   int why = 0;
+   if(g_ledgerOk)
+      g_budget = GuardBudget(g_limits, g_facts, why);
   }
 
 int OnInit()

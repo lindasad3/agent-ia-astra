@@ -24,8 +24,12 @@ def translate(source: Path) -> str:
     return "\n".join(out)
 
 
-if __name__ == "__main__":
-    code = translate(Path(sys.argv[1]))
+def program(source: Path) -> str:
+    code = translate(source)
     # MQL5 lets a function be used above its definition; C++ needs it announced.
-    print("\n".join(f"{m};" for m in re.findall(r"^bool \w+\(\)$", code, re.M)))
-    print(code)
+    ahead = re.findall(r"^(?:bool|void|string|double|long) \w+\(\)$", code, re.M)
+    return "".join(f"{m};\n" for m in ahead) + code
+
+
+if __name__ == "__main__":
+    print(program(Path(sys.argv[1])))

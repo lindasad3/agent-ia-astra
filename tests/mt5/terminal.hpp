@@ -22,7 +22,7 @@ template <class T> struct Arr {
   const T &operator[](long i) const { return const_cast<Arr *>(this)->operator[](i); }
 };
 template <class T> int ArraySize(const Arr<T> &a) { return (int)a.v.size(); }
-template <class T> int ArrayResize(Arr<T> &a, int n) { a.v.resize(n); return n; }
+template <class T> int ArrayResize(Arr<T> &a, int n, int = 0) { a.v.resize(n); return n; }
 
 enum { INVALID_HANDLE = -1, WHOLE_ARRAY = -1, CP_UTF8 = 65001 };
 enum { FILE_READ = 1, FILE_WRITE = 2, FILE_TXT = 4, FILE_ANSI = 8, FILE_REWRITE = 16 };
@@ -33,25 +33,31 @@ enum AccD { ACCOUNT_BALANCE, ACCOUNT_EQUITY, ACCOUNT_CREDIT };
 enum { ACCOUNT_MARGIN_MODE_RETAIL_NETTING = 0, ACCOUNT_MARGIN_MODE_RETAIL_HEDGING = 2 };
 enum TermI { TERMINAL_TRADE_ALLOWED, TERMINAL_CONNECTED };
 enum { MQL_TRADE_ALLOWED };
-enum PosI { POSITION_IDENTIFIER, POSITION_TYPE, POSITION_TIME };
+enum { PERIOD_H1, CALENDAR_IMPORTANCE_HIGH = 3 };
+enum PosI { POSITION_MAGIC, POSITION_IDENTIFIER, POSITION_TYPE, POSITION_TIME };
 enum PosD { POSITION_VOLUME, POSITION_PRICE_OPEN, POSITION_SL, POSITION_TP, POSITION_PROFIT, POSITION_SWAP };
 enum PosS { POSITION_SYMBOL };
 enum { POSITION_TYPE_BUY, POSITION_TYPE_SELL };
 enum OrdT { ORDER_TYPE_BUY, ORDER_TYPE_SELL };
-enum DealI { DEAL_TYPE, DEAL_TIME, DEAL_POSITION_ID, DEAL_ENTRY };
+enum DealI { DEAL_MAGIC, DEAL_TYPE, DEAL_TIME, DEAL_POSITION_ID, DEAL_ENTRY };
 enum { DEAL_SYMBOL };
 enum DealD { DEAL_PROFIT, DEAL_SWAP, DEAL_COMMISSION, DEAL_FEE, DEAL_VOLUME };
 enum { DEAL_TYPE_BUY, DEAL_TYPE_SELL, DEAL_TYPE_BALANCE, DEAL_TYPE_CREDIT };
 enum { DEAL_ENTRY_IN, DEAL_ENTRY_OUT, DEAL_ENTRY_INOUT, DEAL_ENTRY_OUT_BY };
 enum SymD { SYMBOL_ASK, SYMBOL_BID, SYMBOL_POINT, SYMBOL_TRADE_TICK_SIZE, SYMBOL_VOLUME_STEP, SYMBOL_VOLUME_MIN, SYMBOL_VOLUME_MAX };
 enum SymI { SYMBOL_DIGITS, SYMBOL_TRADE_STOPS_LEVEL };
-enum { SYMBOL_CURRENCY_BASE };
+enum { SYMBOL_CURRENCY_BASE, SYMBOL_CURRENCY_PROFIT };
+struct MqlRates { long time; double open, high, low, close; int spread; };
+struct MqlCalendarValue { ulong event_id; long time; string currency; };
+struct MqlCalendarEvent { int importance; };
 enum { TRADE_RETCODE_PLACED = 10008, TRADE_RETCODE_DONE = 10009, TRADE_RETCODE_DONE_PARTIAL = 10010, TRADE_RETCODE_NO_CHANGES = 10025 };
 
 template <class A, class B> auto MathMax(A a, B b) { std::common_type_t<A, B> x = a, y = b; return x > y ? x : y; }
 template <class A, class B> auto MathMin(A a, B b) { std::common_type_t<A, B> x = a, y = b; return x < y ? x : y; }
 inline double MathFloor(double x) { return std::floor(x); }
 inline double MathRound(double x) { return std::round(x); }
+inline double MathSqrt(double x) { return std::sqrt(x); }
+inline double MathPow(double x, double y) { return std::pow(x, y); }
 inline double MathAbs(double x) { return std::fabs(x); }
 inline double NormalizeDouble(double x, int d) { double k = std::pow(10, d); return std::round(x * k) / k; }
 
@@ -90,8 +96,8 @@ inline string CharArrayToString(const Arr<char> &a, int, int, uint) { return str
 
 // --- the simulated world
 struct Sym { double bid, spread, point, contract, step, min, max; int digits, stopsLevel; string base; bool yen; };
-struct Pos { ulong ticket; long id; string symbol; int dir; double volume, open, sl, tp, swap; long time; };
-struct Deal { ulong ticket; int type, entry; long time, id; double volume, profit, swap, commission; string symbol; };
+struct Pos { ulong ticket; long id; string symbol; int dir; double volume, open, sl, tp, swap; long time; long magic = 0; string note = ""; };
+struct Deal { ulong ticket; int type, entry; long time, id; double volume, profit, swap, commission; string symbol; long magic = 0; };
 struct Order { ulong ticket; };
 
 struct World {
@@ -101,6 +107,8 @@ struct World {
   std::vector<Pos> pos;
   std::vector<Deal> deals;
   std::vector<Order> orders;
+  std::map<string, Arr<MqlRates>> rates;      // closed one-hour bars
+  std::vector<MqlCalendarValue> news;
   std::map<string, double> gv;
   std::map<string, string> files;
   double credit = 0, balance = 0;
@@ -176,7 +184,9 @@ inline long TimeTradeServer() { return serverTime(); }
 inline ulong GetTickCount64() { return W.ms; }
 inline string TimeToString(long t, int) { return std::to_string(t); }
 template <class... A> void Print(A... a) { string s; ((s += [](auto x) { if constexpr (std::is_arithmetic_v<decltype(x)>) return std::to_string(x); else return string(x); }(a)), ...); W.printed.push_back(s); }
-inline void Comment(const string &s) { W.comment = s; }
+template <class... A> string joined(A... a) { string s; ((s += [](auto x) { if constexpr (std::is_arithmetic_v<decltype(x)>) return std::to_string(x); else return string(x); }(a)), ...); return s; }
+template <class... A> void Comment(A... a) { W.comment = joined(a...); }
+template <class... A> void Alert(A... a) { W.printed.push_back(joined(a...)); }
 inline bool EventSetTimer(int) { return true; }
 inline bool EventSetMillisecondTimer(int) { return true; }
 inline void EventKillTimer() {}
@@ -196,7 +206,7 @@ inline string GlobalVariableName(int i) { auto it = W.gv.begin(); std::advance(i
 
 inline int PositionsTotal() { return (int)W.pos.size(); }
 inline ulong PositionGetTicket(int i) { W.sel = i; return W.pos[i].ticket; }
-inline long PositionGetInteger(PosI p) { Pos &x = W.pos[W.sel]; return p == POSITION_IDENTIFIER ? x.id : p == POSITION_TYPE ? (x.dir > 0 ? 0 : 1) : x.time; }
+inline long PositionGetInteger(PosI p) { Pos &x = W.pos[W.sel]; return p == POSITION_MAGIC ? x.magic : p == POSITION_IDENTIFIER ? x.id : p == POSITION_TYPE ? (x.dir > 0 ? 0 : 1) : x.time; }
 inline string PositionGetString(PosS) { return W.pos[W.sel].symbol; }
 inline double PositionGetDouble(PosD p) {
   Pos &x = W.pos[W.sel];
@@ -209,7 +219,7 @@ inline bool HistorySelect(long, long) { return true; }
 inline int HistoryDealsTotal() { return std::max(0, (int)W.deals.size() - W.hiddenDeals - W.hiddenOld); }
 inline ulong HistoryDealGetTicket(int i) { return W.deals[i + W.hiddenOld].ticket; }
 inline const Deal &dealOf(ulong t) { for (auto &d : W.deals) if (d.ticket == t) return d; abort(); }
-inline long HistoryDealGetInteger(ulong t, DealI p) { const Deal &d = dealOf(t); return p == DEAL_TYPE ? d.type : p == DEAL_TIME ? d.time : p == DEAL_ENTRY ? d.entry : d.id; }
+inline long HistoryDealGetInteger(ulong t, DealI p) { const Deal &d = dealOf(t); return p == DEAL_MAGIC ? d.magic : p == DEAL_TYPE ? d.type : p == DEAL_TIME ? d.time : p == DEAL_ENTRY ? d.entry : d.id; }
 inline string HistoryDealGetString(ulong t, int) { return dealOf(t).symbol; }
 inline double HistoryDealGetDouble(ulong t, DealD p) { const Deal &d = dealOf(t); return p == DEAL_PROFIT ? d.profit : p == DEAL_SWAP ? d.swap : p == DEAL_COMMISSION ? d.commission : p == DEAL_VOLUME ? d.volume : 0; }
 
@@ -218,7 +228,7 @@ inline double SymbolInfoDouble(const string &n, SymD p) {
   switch (p) { case SYMBOL_ASK: return s.bid + s.spread; case SYMBOL_BID: return s.bid; case SYMBOL_POINT: case SYMBOL_TRADE_TICK_SIZE: return s.point; case SYMBOL_VOLUME_STEP: return s.step; case SYMBOL_VOLUME_MIN: return s.min; default: return s.max; }
 }
 inline long SymbolInfoInteger(const string &n, SymI p) { return p == SYMBOL_DIGITS ? W.syms[n].digits : W.syms[n].stopsLevel; }
-inline string SymbolInfoString(const string &n, int) { return W.syms[n].base; }
+inline string SymbolInfoString(const string &n, int p) { return p == SYMBOL_CURRENCY_PROFIT ? (W.syms[n].yen ? "JPY" : "USD") : W.syms[n].base; }
 inline int SymbolsTotal(bool) { return (int)W.syms.size(); }
 inline string SymbolName(int i, bool) { auto it = W.syms.begin(); std::advance(it, i); return it->first; }
 inline bool SymbolSelect(const string &, bool) { return true; }
@@ -231,6 +241,18 @@ inline bool OrderCalcProfit(int type, const string &n, double vol, double a, dou
   return true;
 }
 static string _Symbol = "EURUSD";
+
+inline int CopyRates(const string &s, int, int, int count, Arr<MqlRates> &out) {
+  auto &v = W.rates[s].v;
+  out.v.assign(v.size() > (size_t)count ? v.end() - count : v.begin(), v.end());
+  return (int)out.v.size();
+}
+inline bool CalendarValueHistory(Arr<MqlCalendarValue> &out, long from, long to, const char *, const string &currency) {
+  out.v.clear();
+  for (auto &n : W.news) if (n.time >= from && n.time <= to && n.currency == currency) out.v.push_back(n);
+  return true;
+}
+inline bool CalendarEventById(ulong id, MqlCalendarEvent &e) { e.importance = (int)id; return true; }
 
 // --- files, in memory
 struct Handle { string name, buf; size_t at; bool write; };
@@ -261,6 +283,20 @@ inline void FileFindClose(long) {}
 struct CTrade {
   uint code = 0;
   bool allowed() { W.requests++; if (!W.algo) { code = 10027; return false; } if (W.failNext > 0) { W.failNext--; code = 10004; return false; } code = 10009; return true; }
+  long magic = 0;
+  void SetExpertMagicNumber(ulong m) { magic = m; }
+  bool open(int dir, double v, const string &s, double sl, double tp, const string &note) {
+    if (!allowed()) return false;
+    const Sym &y = W.syms[s];
+    double p = dir > 0 ? y.bid + y.spread : y.bid;
+    if (note.size() > 31 || v < y.min || (sl > 0 && dir * (p - sl) <= 0) || (tp > 0 && dir * (tp - p) <= 0)) { printf("bad order\n"); abort(); }
+    openPos(s, dir, v, sl, tp);
+    W.pos.back().magic = W.deals.back().magic = magic;
+    W.pos.back().note = note;
+    return true;
+  }
+  bool Buy(double v, const string &s, double, double sl, double tp, const string &n) { return open(1, v, s, sl, tp, n); }
+  bool Sell(double v, const string &s, double, double sl, double tp, const string &n) { return open(-1, v, s, sl, tp, n); }
   void SetDeviationInPoints(ulong) {}
   bool SetTypeFillingBySymbol(const string &) { return true; }
   uint ResultRetcode() { return code; }

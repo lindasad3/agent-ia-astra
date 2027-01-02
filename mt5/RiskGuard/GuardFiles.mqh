@@ -8,7 +8,8 @@
 #define DIR_OUT "RiskGuard\\out\\"
 #define DIR_IN  "RiskGuard\\in\\"
 
-int g_fileCounter = 0;
+int    g_fileCounter = 0;
+string g_fileTag = "";          // keeps the files of two programs apart
 
 bool PutMessage(const string dir, const string text)
   {
@@ -16,7 +17,7 @@ bool PutMessage(const string dir, const string text)
    do
      {
       g_fileCounter++;
-      name = dir + StringFormat("%I64d_%05d", (long)TimeLocal(), g_fileCounter);
+      name = dir + StringFormat("%I64d_%05d", (long)TimeLocal(), g_fileCounter) + g_fileTag;
      }
    while(FileIsExist(name + ".txt"));
    int h = FileOpen(name + ".tmp", FILE_WRITE | FILE_TXT | FILE_ANSI, '\t', CP_UTF8);

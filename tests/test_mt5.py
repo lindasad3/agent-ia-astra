@@ -13,7 +13,7 @@ import pytest
 
 from apex.firm import NEW_YORK, PROGRAMS, payout_status
 from apex.risk import load_kernel
-from tests.mt5.translate import translate
+from tests.mt5.translate import program as to_cpp
 
 ROOT = Path(__file__).parent.parent
 HERE = ROOT / "tests/mt5"
@@ -30,15 +30,13 @@ def built(tmp_path_factory):
     out = tmp_path_factory.mktemp("mt5")
     jobs = []
     for program, include, source in [("scenarios", "guard.inc", "RiskGuard.mq5"),
-                                     ("bridge", "bridge.inc", "TelegramBridge.mq5"), ("core", None, None)]:
+                                     ("bridge", "bridge.inc", "TelegramBridge.mq5"),
+                                     ("agent", "agent.inc", "ApexAgent.mq5"), ("core", None, None)]:
         if source:
-            code = translate(GUARD / source)
-            # MQL5 lets a function be used above its definition; C++ needs it announced.
-            ahead = "".join(f"{m};\n" for m in re.findall(r"^bool \w+\(\)$", code, re.M))
-            (out / include).write_text(ahead + code)
+            (out / include).write_text(to_cpp(GUARD / source))
         jobs.append(subprocess.Popen(["g++", "-std=c++17", "-O1", "-w", f"-I{out}", f"-I{HERE}", f"-I{GUARD}",
                                       str(HERE / f"{program}.cpp"), "-o", str(out / program)]))
-    assert [j.wait() for j in jobs] == [0, 0, 0]
+    assert [j.wait() for j in jobs] == [0, 0, 0, 0]
     return out
 
 
@@ -55,6 +53,12 @@ def test_guard(built, name):
 @pytest.mark.parametrize("name", names("bridge.cpp"))
 def test_bridge(built, name):
     r = run(built / "bridge", name)
+    assert r.returncode == 0, r.stdout
+
+
+@pytest.mark.parametrize("name", names("agent.cpp"))
+def test_agent(built, name):
+    r = run(built / "agent", name)
     assert r.returncode == 0, r.stdout
 
 

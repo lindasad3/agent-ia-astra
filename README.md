@@ -3,15 +3,19 @@
 Research and risk foundation for an autonomous trading agent on a $25,000 prop-firm account
 with $400 of drawdown left.
 
-**Status: four rounds of the evidence gate failed.** No tested strategy has a proven advantage
-after costs, so there is deliberately no code that opens trades. See [round 1](research/REPORT.md),
+**Status: five rounds of the evidence gate failed.** No tested strategy has a proven advantage
+after costs. The agent that trades by itself is therefore for a demo account only. See [round 1](research/REPORT.md),
 [round 2, with the Instant account rules](research/ROUND2.md),
-[round 3, daily trend following](research/ROUND3.md) and
-[round 4, a fund-style portfolio](research/ROUND4.md).
+[round 3, daily trend following](research/ROUND3.md),
+[round 4, a fund-style portfolio](research/ROUND4.md) and
+[round 5, the self-learning agent](research/ROUND5.md).
 
 **[Risk guard for MT5](mt5/README.md)**: watches the trades you place yourself, keeps them inside
 the limits and reports to Telegram. Tested here against a simulated broker only; it still has to be
 compiled in MetaEditor and tried on a demo account.
+
+**[APEX agent for MT5](mt5/AGENT.md)** (guide in French): eight brains, a memory and a council that trade by
+themselves on a demo account, under the risk guard. On past prices it loses slightly.
 
 | Part | What it does |
 |---|---|
@@ -27,6 +31,7 @@ compiled in MetaEditor and tried on a demo account.
 | `apex/portfolio.py`, `research/round4.py` | Round 4: 20 signals on 36 markets, combined like a fund |
 | `research/round2.py` | Round 2 on older, unseen prices, and the payout odds |
 | `mt5/RiskGuard/` | The risk guard and its Telegram bridge, for MT5 |
+| `apex/agent.py`, `research/round5.py` | Round 5: replays the live agent's own code on ten years of prices |
 | `tests/mt5/` | A simulated MT5 terminal that runs the real guard code in the tests |
 
 ## Run it
